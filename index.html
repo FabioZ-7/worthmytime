@@ -4,9 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Worth my time</title>
+
 <style>
 :root{--ink:#111;--mute:#555;--acc:#0a84ff;--acc2:#5e5ce6;--glass:rgba(255,255,255,.95);--gb:rgba(255,255,255,.98);--field:rgba(255,255,255,.7);--line:rgba(0,0,0,.12);--warn:#ff3b30;--sh:0 4px 12px rgba(0,0,0,.12);
---base:#e5e5e5;
+--base:#e3e5e9;
 box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--ink:#f5f5f7;--mute:#a1a1aa;--acc:#64d2ff;--acc2:#bf5af2;--glass:rgba(40,42,54,.42);--gb:rgba(255,255,255,.16);--field:rgba(255,255,255,.09);--line:rgba(255,255,255,.14);--warn:#ff6961;--sh:0 10px 40px rgba(0,0,0,.45);--b1:#1d4ed8;--b2:#7c3aed;--b3:#be185d;--b4:#0f766e;--base:#0b0d14}}
 :root[data-theme="dark"]{--ink:#f5f5f7;--mute:#a1a1aa;--acc:#64d2ff;--acc2:#bf5af2;--glass:rgba(40,42,54,.42);--gb:rgba(255,255,255,.16);--field:rgba(255,255,255,.09);--line:rgba(255,255,255,.14);--warn:#ff6961;--sh:0 10px 40px rgba(0,0,0,.45);--b1:#1d4ed8;--b2:#7c3aed;--b3:#be185d;--b4:#0f766e;--base:#0b0d14}
@@ -20,7 +21,7 @@ section{background:var(--glass);-webkit-backdrop-filter:blur(28px) saturate(180%
 h2{font-size:1.05rem;font-weight:600;margin:0 0 14px;letter-spacing:-.01em}
 label{display:block;font-size:.8rem;color:var(--ink);margin-bottom:10px;font-weight:500;opacity:.7}
 input{width:100%;margin-top:5px;padding:12px 14px;font:inherit;font-size:1.05rem;color:var(--ink);background:var(--field);border:1px solid var(--line);border-radius:14px;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:inset 0 1px 2px rgba(0,0,0,.06)}
-input::placeholder{color:var(--mute);opacity:.7}
+input::placeholder{color:var(--ink);opacity:.6}
 input:focus-visible,button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 .row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .seg{position:relative;display:flex;gap:4px;padding:4px;margin-bottom:14px;background:var(--field);border:1px solid var(--line);border-radius:999px}
@@ -56,6 +57,7 @@ select{width:100%;margin-top:5px;padding:12px 8px;font:inherit;font-size:.95rem;
 @media (max-width:380px){.item{grid-template-columns:1fr 90px 40px}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 #settingsBtn:hover{opacity:1;transform:scale(1.1)}
+#settingsBtn{opacity:1 !important}
 </style>
 </head>
 <body>
@@ -67,65 +69,81 @@ select{width:100%;margin-top:5px;padding:12px 8px;font:inherit;font-size:.95rem;
 <div id="settingsModal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:999;backdrop-filter:blur(4px);padding:20px">
 <div style="background:var(--card);border:1px solid var(--gb);border-radius:28px;max-width:400px;margin:auto;margin-top:60px;padding:20px;box-shadow:var(--sh)">
 <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px">
-<h2 style="margin:0;font-size:1.1rem">Einstellungen</h2>
+<h2 style="margin:0;font-size:1.1rem" data-t="settings">Einstellungen</h2>
 <button id="closeSettings" style="border:0;background:none;font-size:1.5rem;cursor:pointer">×</button>
 </div>
+<label style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;font-weight:500">
+<span data-t="language">Sprache</span>
+<select id="langSelect" style="width:110px;padding:10px;border:1px solid var(--line);background:#333;color:#fff;border-radius:8px;font-size:.95rem;cursor:pointer;font-weight:500">
+<option value="de">Deutsch</option>
+<option value="en">English</option>
+</select>
+</label>
+<label style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;font-weight:500">
+<span data-t="currency">Währung</span>
+<select id="currencySelect" style="width:110px;padding:10px;border:1px solid var(--line);background:#333;color:#fff;border-radius:8px;font-size:.95rem;cursor:pointer;font-weight:500">
+<option value="CHF">CHF</option>
+<option value="EUR">EUR</option>
+<option value="USD">USD</option>
+<option value="GBP">GBP (Pfund)</option>
+</select>
+</label>
 <label style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0;font-weight:500">
-<span>Farbschema</span>
+<span data-t="color">Farbschema</span>
 <select id="colorSelect" style="width:110px;padding:10px;border:1px solid var(--line);background:#333;color:#fff;border-radius:8px;font-size:.95rem;cursor:pointer;font-weight:500">
-<option value="blue">Blau</option>
-<option value="purple">Lila</option>
-<option value="green">Grün</option>
-<option value="red">Rot</option>
-<option value="orange">Orange</option>
-<option value="pink">Rosa</option>
-<option value="teal">Teal</option>
-<option value="indigo">Indigo</option>
+<option value="blue" data-t="c_blue">Blau</option>
+<option value="purple" data-t="c_purple">Lila</option>
+<option value="green" data-t="c_green">Grün</option>
+<option value="red" data-t="c_red">Rot</option>
+<option value="orange" data-t="c_orange">Orange</option>
+<option value="pink" data-t="c_pink">Rosa</option>
+<option value="teal" data-t="c_teal">Teal</option>
+<option value="indigo" data-t="c_indigo">Indigo</option>
 </select>
 </label>
 <label style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0;margin-top:16px;font-weight:500">
-<span>Hintergrund</span>
+<span data-t="bg">Hintergrund</span>
 <select id="bgSelect" style="width:110px;padding:10px;border:1px solid var(--line);background:#333;color:#fff;border-radius:8px;font-size:.95rem;cursor:pointer;font-weight:500">
-<option value="light">Hell</option>
-<option value="dark">Dunkel</option>
+<option value="light" data-t="light">Hell</option>
+<option value="dark" data-t="dark">Dunkel</option>
 </select>
 </label>
 </div>
 </div>
 
 <section>
-<h2>Dein Einkommen</h2>
+<h2 data-t="income">Dein Einkommen</h2>
 <div class="seg" role="group" aria-label="Eingabeart">
 <span class="thumb" id="thumb"></span>
-<button id="m-hour" aria-pressed="true">Stundenlohn</button>
-<button id="m-month" aria-pressed="false">Monatsgehalt</button>
+<button id="m-hour" aria-pressed="true" data-t="hourly">Stundenlohn</button>
+<button id="m-month" aria-pressed="false" data-t="monthly">Monatsgehalt</button>
 </div>
 <div class="row">
 <label><span id="wl">Stundenlohn (CHF)</span><input id="wage" type="number" inputmode="decimal" min="0" step="0.01"></label>
-<label>Stunden pro Woche<input id="hw" type="number" inputmode="decimal" min="1" step="0.5"></label>
+<label><span data-t="hoursWeek">Stunden pro Woche</span><input id="hw" type="number" inputmode="decimal" min="1" step="0.5"></label>
 </div>
 <div class="row">
-<label>Abzüge (%)<input id="ded" type="number" inputmode="decimal" min="0" max="99" step="0.5"></label>
-<label>Schon gespart (CHF)<input id="saved" type="number" inputmode="decimal" min="0" step="1"></label>
+<label><span data-t="ded">Abzüge (%)</span><input id="ded" type="number" inputmode="decimal" min="0" max="99" step="0.5"></label>
+<label><span id="savedLbl">Schon gespart (CHF)</span><input id="saved" type="number" inputmode="decimal" min="0" step="1"></label>
 </div>
 <p class="note" id="netinfo"></p>
 </section>
 
 <section>
-<h2>Fixkosten</h2>
+<h2 data-t="fixedH">Fixkosten</h2>
 <div id="fixed"></div>
-<button class="add" id="addFixed">+ Fixkosten hinzufügen</button>
+<button class="add" id="addFixed" data-t="addFixed">+ Fixkosten hinzufügen</button>
 
 </section>
 
 <section>
-<h2>Gegenstände</h2>
+<h2 data-t="itemsH">Gegenstände</h2>
 <div id="items"></div>
-<button class="add" id="add">+ Gegenstand hinzufügen</button>
+<button class="add" id="add" data-t="addItem">+ Gegenstand hinzufügen</button>
 </section>
 
 <section>
-<h2>Ergebnis</h2>
+<h2 data-t="result">Ergebnis</h2>
 <div id="out"></div>
 </section>
 </main>
@@ -133,6 +151,25 @@ select{width:100%;margin-top:5px;padding:12px 8px;font:inherit;font-size:.95rem;
 <script>
 const $=id=>document.getElementById(id);
 const KEY='arbeitszeit-rechner-v1';
+let LANG=localStorage.getItem('wmt-lang')||'de';
+const T={
+de:{settings:'Einstellungen',currency:'Währung',language:'Sprache',color:'Farbschema',bg:'Hintergrund',light:'Hell',dark:'Dunkel',
+c_blue:'Blau',c_purple:'Lila',c_green:'Grün',c_red:'Rot',c_orange:'Orange',c_pink:'Rosa',c_teal:'Teal',c_indigo:'Indigo',
+income:'Dein Einkommen',hourly:'Stundenlohn',monthly:'Monatsgehalt',wageH:'Stundenlohn',wageM:'Monatsgehalt brutto',hoursWeek:'Stunden pro Woche',ded:'Abzüge (%)',saved:'Schon gespart',
+fixedH:'Fixkosten',itemsH:'Gegenstände',result:'Ergebnis',addFixed:'+ Fixkosten hinzufügen',addItem:'+ Gegenstand hinzufügen',
+name:'Name',price:'Preis',amount:'Betrag',period:'Zeitraum',perMonth:'mtl.',perYear:'jährl.',phItem:'z. B. Laptop',phFixed:'z. B. Netflix',remove:'Entfernen',
+netPerHour:'Netto pro Stunde:',afterFixed:'nach Fixkosten:',perHourShort:'/Std',enterWage:'Trag Lohn und Wochenstunden ein.',enterPrice:'Trag einen Preis ein.',
+fixTooHigh:'Fixkosten übersteigen deinen Lohn.',itemDefault:'Gegenstand',total:'Gesamt',minusSaved:' (abzüglich Gespartes)',hrs:'Std',min:'Min',workdays:'Arbeitstage',weeks:'Wochen'},
+en:{settings:'Settings',currency:'Currency',language:'Language',color:'Color theme',bg:'Background',light:'Light',dark:'Dark',
+c_blue:'Blue',c_purple:'Purple',c_green:'Green',c_red:'Red',c_orange:'Orange',c_pink:'Pink',c_teal:'Teal',c_indigo:'Indigo',
+income:'Your income',hourly:'Hourly wage',monthly:'Monthly salary',wageH:'Hourly wage',wageM:'Gross monthly salary',hoursWeek:'Hours per week',ded:'Deductions (%)',saved:'Already saved',
+fixedH:'Fixed costs',itemsH:'Items',result:'Result',addFixed:'+ Add fixed cost',addItem:'+ Add item',
+name:'Name',price:'Price',amount:'Amount',period:'Period',perMonth:'monthly',perYear:'yearly',phItem:'e.g. Laptop',phFixed:'e.g. Netflix',remove:'Remove',
+netPerHour:'Net per hour:',afterFixed:'after fixed costs:',perHourShort:'/h',enterWage:'Enter your wage and weekly hours.',enterPrice:'Enter a price.',
+fixTooHigh:'Fixed costs exceed your income.',itemDefault:'Item',total:'Total',minusSaved:' (minus savings)',hrs:'h',min:'min',workdays:'workdays',weeks:'weeks'}
+};
+const t=k=>(T[LANG]&&T[LANG][k])||T.de[k]||k;
+
 let S={mode:'hour',wage:'',hw:40,ded:0,saved:0,items:[{name:'',price:''}],fixed:[{name:'',price:'',period:'month'}]};
 try{const r=localStorage.getItem(KEY);if(r)S=Object.assign(S,JSON.parse(r))}catch(e){}
 if(!Array.isArray(S.items)||!S.items.length)S.items=[{name:'',price:''}];
@@ -140,12 +177,14 @@ if(!Array.isArray(S.fixed)||!S.fixed.length)S.fixed=[{name:'',price:'',period:'m
 S.fixed.forEach(f=>{if(!f.period)f.period='month'});
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 const num=v=>{const n=parseFloat(String(v).replace(',','.'));return isFinite(n)&&n>0?n:0};
-const eur=n=>n.toLocaleString('de-DE',{style:'currency',currency:'CHF'});
-const dec=n=>n.toLocaleString('de-DE',{maximumFractionDigits:1});
+let CUR=localStorage.getItem('wmt-currency')||'CHF';
+const loc=()=>LANG==='en'?'en-US':'de-DE';
+const eur=n=>n.toLocaleString(loc(),{style:'currency',currency:CUR});
+const dec=n=>n.toLocaleString(loc(),{maximumFractionDigits:1});
 function dur(h){
-  if(h<=0)return '0 Std';
-  const t=Math.round(h*60),H=Math.floor(t/60),M=t%60;
-  return H+' Std'+(M?' '+M+' Min':'');
+  if(h<=0)return '0 '+t('hrs');
+  const tt=Math.round(h*60),H=Math.floor(tt/60),M=tt%60;
+  return H+' '+t('hrs')+(M?' '+M+' '+t('min'):'');
 }
 function netHourly(){
   const w=num(S.wage),hw=num(S.hw),f=1-Math.min(num(S.ded),99)/100;
@@ -169,47 +208,54 @@ function effectiveHourly(nh){
 function sub(h){
   const hw=num(S.hw),day=hw/5;
   if(!hw)return '';
-  return '≈ '+dec(h/day)+' Arbeitstage · '+dec(h/hw)+' Wochen';
+  return '≈ '+dec(h/day)+' '+t('workdays')+' · '+dec(h/hw)+' '+t('weeks');
 }
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 function renderOut(){
   const nh=netHourly(),eh=effectiveHourly(nh),fm=fixedMonthly(),out=$('out');
-  if(!nh){$('netinfo').textContent='';out.innerHTML='<p class="err">Trag Lohn und Wochenstunden ein.</p>';return}
+  if(!nh){$('netinfo').textContent='';out.innerHTML='<p class="err">'+t('enterWage')+'</p>';return}
   $('netinfo').textContent=fm
-    ? 'Netto pro Stunde: '+eur(nh)+' · nach Fixkosten: '+eur(eh)+'/Std'
-    : 'Netto pro Stunde: '+eur(nh);
+    ? t('netPerHour')+' '+eur(nh)+' · '+t('afterFixed')+' '+eur(eh)+t('perHourShort')
+    : t('netPerHour')+' '+eur(nh);
   const items=S.items.filter(i=>num(i.price));
-  if(!items.length){out.innerHTML='<p class="note">Trag einen Preis ein.</p>';return}
-  if(!eh){out.innerHTML='<p class="err">Fixkosten übersteigen deinen Lohn.</p>';return}
+  if(!items.length){out.innerHTML='<p class="note">'+t('enterPrice')+'</p>';return}
+  if(!eh){out.innerHTML='<p class="err">'+t('fixTooHigh')+'</p>';return}
   let html='',sum=0;
   items.forEach(i=>{
     const p=num(i.price),h=p/eh;sum+=p;
-    html+='<div class="res"><div class="n">'+esc(i.name||'Gegenstand')+' · '+eur(p)+'</div><div class="big">'+dur(h)+'</div><div class="sub">'+sub(h)+'</div></div>';
+    html+='<div class="res"><div class="n">'+esc(i.name||t('itemDefault'))+' · '+eur(p)+'</div><div class="big">'+dur(h)+'</div><div class="sub">'+sub(h)+'</div></div>';
   });
   if(items.length>1||num(S.saved)){
     const rest=Math.max(sum-num(S.saved),0),h=rest/eh;
-    html+='<div class="total"><div class="n">Gesamt'+(num(S.saved)?' (abzüglich Gespartes)':'')+' · '+eur(rest)+'</div><div class="big">'+dur(h)+'</div><div class="sub">'+sub(h)+'</div></div>';
+    html+='<div class="total"><div class="n">'+t('total')+(num(S.saved)?t('minusSaved'):'')+' · '+eur(rest)+'</div><div class="big">'+dur(h)+'</div><div class="sub">'+sub(h)+'</div></div>';
   }
   out.innerHTML=html;
 }
-const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 function renderItems(){
   $('items').innerHTML=S.items.map((it,i)=>
-    '<div class="item"><label>Name<input data-i="'+i+'" data-k="name" value="'+esc(it.name)+'" placeholder="z. B. Laptop"></label>'+
-    '<label>Preis (CHF)<input data-i="'+i+'" data-k="price" type="number" inputmode="decimal" min="0" step="0.01" value="'+esc(it.price)+'"></label>'+
-    '<button class="del" data-del="'+i+'" aria-label="Entfernen">×</button></div>').join('');
+    '<div class="item"><label>'+t('name')+'<input data-i="'+i+'" data-k="name" value="'+esc(it.name)+'" placeholder="'+t('phItem')+'"></label>'+
+    '<label>'+t('price')+' ('+CUR+')<input data-i="'+i+'" data-k="price" type="number" inputmode="decimal" min="0" step="0.01" value="'+esc(it.price)+'"></label>'+
+    '<button class="del" data-del="'+i+'" aria-label="'+t('remove')+'">×</button></div>').join('');
 }
 function renderFixed(){
   $('fixed').innerHTML=S.fixed.map((it,i)=>
-    '<div class="item fx"><label>Name<input data-i="'+i+'" data-k="name" value="'+esc(it.name)+'" placeholder="z. B. Netflix"></label>'+
-    '<label>Betrag (CHF)<input data-i="'+i+'" data-k="price" type="number" inputmode="decimal" min="0" step="0.01" value="'+esc(it.price)+'"></label>'+
-    '<label>Zeitraum<select data-i="'+i+'" data-k="period"><option value="month"'+(it.period==='month'?' selected':'')+'>mtl.</option><option value="year"'+(it.period==='year'?' selected':'')+'>jährl.</option></select></label>'+
-    '<button class="del" data-del="'+i+'" aria-label="Entfernen">×</button></div>').join('');
+    '<div class="item fx"><label>'+t('name')+'<input data-i="'+i+'" data-k="name" value="'+esc(it.name)+'" placeholder="'+t('phFixed')+'"></label>'+
+    '<label>'+t('amount')+' ('+CUR+')<input data-i="'+i+'" data-k="price" type="number" inputmode="decimal" min="0" step="0.01" value="'+esc(it.price)+'"></label>'+
+    '<label>'+t('period')+'<select data-i="'+i+'" data-k="period"><option value="month"'+(it.period==='month'?' selected':'')+'>'+t('perMonth')+'</option><option value="year"'+(it.period==='year'?' selected':'')+'>'+t('perYear')+'</option></select></label>'+
+    '<button class="del" data-del="'+i+'" aria-label="'+t('remove')+'">×</button></div>').join('');
 }
 function renderMode(){
   $('m-hour').setAttribute('aria-pressed',S.mode==='hour');
   $('m-month').setAttribute('aria-pressed',S.mode==='month');
   $('thumb').classList.toggle('r',S.mode==='month');
-  $('wl').textContent=S.mode==='hour'?'Stundenlohn (CHF)':'Monatsgehalt brutto (CHF)';
+  $('wl').textContent=(S.mode==='hour'?t('wageH'):t('wageM'))+' ('+CUR+')';
+}
+function applyLang(){
+  document.documentElement.lang=LANG;
+  document.querySelectorAll('[data-t]').forEach(el=>{el.textContent=t(el.dataset.t)});
+  $('langSelect').value=LANG;
+  applyCurrency();
+  renderMode();renderItems();renderFixed();renderOut();
 }
 $('m-hour').onclick=()=>{S.mode='hour';renderMode();renderOut();save()};
 $('m-month').onclick=()=>{S.mode='month';renderMode();renderOut();save()};
@@ -247,7 +293,7 @@ renderMode();renderItems();renderFixed();renderOut();
 
 // Settings
 const colors={blue:{acc:'#0a84ff',acc2:'#5e5ce6'},purple:{acc:'#bf5af2',acc2:'#ff3b30'},green:{acc:'#30b0c0',acc2:'#00c896'},red:{acc:'#ff3b30',acc2:'#ff6961'},orange:{acc:'#ff9500',acc2:'#ff6961'},pink:{acc:'#ff2d55',acc2:'#ff9500'},teal:{acc:'#00c896',acc2:'#30b0c0'},indigo:{acc:'#5856d6',acc2:'#0a84ff'}};
-const backgrounds={light:'#efefef',dark:'#0e1014'};
+const backgrounds={light:'#e3e5e9',dark:'#0e1014'};
 const bgTexts={light:'#111',dark:'#f5f5f7'};
 const color=localStorage.getItem('wmt-color')||'blue';
 const bg=localStorage.getItem('wmt-bg')||'light';
@@ -257,6 +303,15 @@ document.documentElement.style.setProperty('--base',backgrounds[bg]);
 document.documentElement.style.setProperty('--ink',bgTexts[bg]);
 $('colorSelect').value=color;
 $('bgSelect').value=bg;
+$('currencySelect').value=CUR;
+function applyCurrency(){ $('savedLbl').textContent=t('saved')+' ('+CUR+')'; }
+$('currencySelect').onchange=e=>{
+  CUR=e.target.value;localStorage.setItem('wmt-currency',CUR);
+  applyCurrency();renderMode();renderItems();renderFixed();renderOut();
+};
+$('langSelect').value=LANG;
+applyLang();
+$('langSelect').onchange=e=>{LANG=e.target.value;localStorage.setItem('wmt-lang',LANG);applyLang();};
 $('settingsBtn').onclick=()=>$('settingsModal').style.display='block';
 $('closeSettings').onclick=()=>$('settingsModal').style.display='none';
 $('settingsModal').onclick=e=>{if(e.target.id==='settingsModal')$('settingsModal').style.display='none'};
@@ -273,6 +328,9 @@ $('bgSelect').onchange=e=>{
   document.documentElement.style.setProperty('--ink',t);
   localStorage.setItem('wmt-bg',e.target.value);
 };
+</script>
+</body>
+</html>
 </script>
 </body>
 </html>
