@@ -1,0 +1,59 @@
+/* Liquid Glass: --milk (0..1) kommt vom Regler "Glas" */
+:root{--milk:.4;--tint:255,255,255;--a:calc(.16 + var(--milk)*.62);--blur:calc(3px + var(--milk)*26px);
+  --rim:rgba(255,255,255,.75);--rim2:rgba(255,255,255,.28);--drop:0 10px 34px rgba(15,25,50,.16);--well:rgba(255,255,255,.34);--wellline:rgba(255,255,255,.5)}
+:root[data-theme="dark"]{--tint:18,20,28;--rim:rgba(255,255,255,.38);--rim2:rgba(255,255,255,.1);--drop:0 14px 40px rgba(0,0,0,.4);--well:rgba(255,255,255,.1);--wellline:rgba(255,255,255,.16)}
+
+#wall{position:fixed;inset:0;z-index:-1;background:var(--base) center/cover no-repeat}
+
+section,.modal .box,.tabs,.acc-btn,#settingsBtn{
+  background:rgba(var(--tint),var(--a));border:0;
+  -webkit-backdrop-filter:blur(var(--blur)) saturate(170%);
+  backdrop-filter:var(--lens,) blur(var(--blur)) saturate(170%);
+  box-shadow:var(--drop),inset 1.5px 1.5px 1px -.5px var(--rim),inset -1.5px -1.5px 1px -.5px var(--rim2),inset 0 0 14px rgba(255,255,255,.1)}
+section{border-radius:32px}
+label,.note,.res .sub{opacity:1!important}
+.res .sub{color:var(--ink)!important}
+.res .big,:root[data-theme="dark"] .res .big{color:var(--ink)}
+.res,.res:first-of-type{border-color:var(--wellline)}
+
+input,select,.del,.second,.seg,.modal select{
+  background:var(--well)!important;color:var(--ink)!important;border:1px solid var(--wellline)!important;
+  -webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:inset 0 1px 3px rgba(0,0,0,.07)}
+input,select,.del{border-radius:16px!important}
+input::placeholder{opacity:.7}
+option{background:var(--sheet);color:var(--ink)}
+.del{color:var(--ink)!important}
+.total{background:var(--well);border:1px solid var(--wellline);border-radius:24px;box-shadow:inset 0 1px 0 var(--rim2)}
+.thumb,:root[data-theme="dark"] .thumb{background:rgba(255,255,255,.55);box-shadow:0 2px 8px rgba(0,0,0,.14),inset 1px 1px 1px rgba(255,255,255,.8)}
+:root[data-theme="dark"] .thumb{background:rgba(255,255,255,.2);box-shadow:0 2px 8px rgba(0,0,0,.3),inset 1px 1px 1px rgba(255,255,255,.4)}
+.add{box-shadow:0 6px 18px rgba(0,0,0,.16),inset 1px 1.5px 1px rgba(255,255,255,.5),inset -1px -1px 1px rgba(255,255,255,.2)}
+.add,.acc-btn,#settingsBtn,.second,.del{transition:transform .35s cubic-bezier(.34,1.6,.5,1)}
+.add:active,.acc-btn:active,#settingsBtn:active,.second:active,.del:active{transform:scale(.95)}
+#settingsBtn{width:44px;height:44px;padding:0!important;font-size:1.15rem!important;border-radius:50%;display:grid;place-items:center}
+.top-actions{gap:10px}
+.acc-btn{min-height:44px}
+.top h1{padding:0}
+
+.modal{-webkit-backdrop-filter:none;backdrop-filter:none;background:rgba(0,0,0,.22)}
+.modal .box{--a:.9;--blur:30px;}
+.top h1{text-shadow:0 0 14px rgba(var(--tint),.95),0 0 4px rgba(var(--tint),.8)}
+
+/* Hintergrundauswahl */
+.walls{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:10px 0 0}
+.walls button{aspect-ratio:1;border:0;border-radius:18px;background:var(--well) center/cover;color:var(--ink);cursor:pointer;font:inherit;font-size:.72rem;font-weight:600;padding:4px;box-shadow:inset 0 0 0 1px var(--wellline);transition:transform .3s cubic-bezier(.34,1.6,.5,1)}
+.walls button:active{transform:scale(.93)}
+.walls button[aria-pressed="true"]{outline:3px solid var(--acc);outline-offset:2px}
+.wtitle{display:block;margin-top:20px;font-size:.8rem;font-weight:500}
+input[type=range]{padding:0;height:28px;border:0!important;background:none!important;box-shadow:none;accent-color:var(--acc)}
+.ends{display:flex;justify-content:space-between;font-size:.78rem}
+
+@media (max-width:699px){
+  .tabs{left:16px;right:16px;bottom:calc(12px + env(safe-area-inset-bottom,0px));padding:5px;border-radius:999px}
+  .tabs button{opacity:1;border-radius:999px;min-height:52px}
+  .tabs button[aria-current="page"]{color:var(--ink);background:var(--well);box-shadow:inset 1px 1px 1px var(--rim2),0 1px 6px rgba(0,0,0,.08)}
+  .tabs button[aria-current="page"] svg{color:var(--acc)}
+  main{padding-bottom:calc(120px + env(safe-area-inset-bottom,0px))}
+  .modal .box{left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom,0px));border-radius:34px;padding-bottom:20px;max-height:86vh;overflow:auto}
+}
+@media (min-width:900px){section{border-radius:36px}}
+@media (prefers-reduced-transparency:reduce){:root{--milk:1}}

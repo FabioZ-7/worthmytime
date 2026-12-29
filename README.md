@@ -20,9 +20,13 @@ Punkt beim Konto: grün = synchronisiert, orange = wird übertragen oder offline
 
 Ohne Anmeldung bleiben die Daten nur auf dem jeweiligen Gerät. Beim Abmelden werden sie vom Gerät entfernt und bleiben im Konto.
 
+## Hintergrund und Glas
+Unter ⚙️ wählst du ein Motiv oder ein eigenes Foto und stellst das Glas klarer oder milchiger ein. Hintergrund, Glas und Hell/Dunkel gelten pro Gerät, das Foto wird nicht hochgeladen.
+
 ## Dateien
 - `index.html`: App und Rechner
 - `layout.css`: Ansichten für PC und iPhone
+- `glass.css`, `glass.js`: Glas-Design und Hintergrundauswahl
 - `sync.js`: Anmeldung und Abgleich
 - `sw.js`, `manifest.webmanifest`, `*.png`: Installation und Offline-Nutzung
 
