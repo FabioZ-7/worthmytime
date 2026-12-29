@@ -4,6 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Worth my time</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Worth my time">
+<meta name="theme-color" content="#e3e5e9">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 
 <style>
 :root{--ink:#111;--mute:#555;--acc:#0a84ff;--acc2:#5e5ce6;--glass:rgba(255,255,255,.95);--gb:rgba(255,255,255,.98);--field:rgba(255,255,255,.7);--line:rgba(0,0,0,.12);--warn:#ff3b30;--sh:0 4px 12px rgba(0,0,0,.12);
@@ -59,15 +66,19 @@ select{width:100%;margin-top:5px;padding:12px 8px;font:inherit;font-size:.95rem;
 #settingsBtn:hover{opacity:1;transform:scale(1.1)}
 #settingsBtn{opacity:1 !important}
 </style>
+<link rel="stylesheet" href="layout.css">
 </head>
 <body>
 <main>
-<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px">
-<h1 style="margin:0">Worth my time</h1>
-<button id="settingsBtn" style="border:0;background:none;font-size:1.4rem;cursor:pointer;padding:8px;opacity:.7;transition:opacity .2s">⚙️</button>
+<div class="top">
+<h1>Worth my time</h1>
+<div class="top-actions">
+<button id="accBtn" class="acc-btn"><span id="accDot" class="dot"></span><span id="accLabel">Anmelden</span></button>
+<button id="settingsBtn" aria-label="Einstellungen" style="border:0;background:none;font-size:1.4rem;cursor:pointer;padding:8px;opacity:.7;transition:opacity .2s">⚙️</button>
 </div>
-<div id="settingsModal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:999;backdrop-filter:blur(4px);padding:20px">
-<div style="background:var(--card);border:1px solid var(--gb);border-radius:28px;max-width:400px;margin:auto;margin-top:60px;padding:20px;box-shadow:var(--sh)">
+</div>
+<div id="settingsModal" class="modal">
+<div class="box">
 <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px">
 <h2 style="margin:0;font-size:1.1rem" data-t="settings">Einstellungen</h2>
 <button id="closeSettings" style="border:0;background:none;font-size:1.5rem;cursor:pointer">×</button>
@@ -108,10 +119,36 @@ select{width:100%;margin-top:5px;padding:12px 8px;font:inherit;font-size:.95rem;
 <option value="dark" data-t="dark">Dunkel</option>
 </select>
 </label>
+<button id="installBtn" class="add" style="margin-top:18px" data-t="install" hidden></button>
+<p id="iosHint" class="note" style="margin-top:18px" data-t="iosHint" hidden></p>
+</div>
+</div>
+<div id="accModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="accTitle">
+<div class="box">
+<div class="head"><h2 id="accTitle" data-t="account">Konto</h2><button id="accClose" class="x" aria-label="OK">&times;</button></div>
+<div id="accOut">
+<p class="note" style="margin-bottom:14px" data-t="accHint"></p>
+<form id="accForm" novalidate>
+<label><span data-t="email">E-Mail</span><input id="accEmail" type="email" autocomplete="username" autocapitalize="none" spellcheck="false"></label>
+<label><span data-t="password">Passwort</span><input id="accPw" type="password" autocomplete="current-password"></label>
+<button class="add" type="submit" data-t="login">Anmelden</button>
+<button class="second" type="button" id="accSignup" data-t="signup">Konto erstellen</button>
+<button class="link" type="button" id="accForgot" data-t="forgot"></button>
+</form>
+</div>
+<div id="accIn" hidden>
+<p class="note" style="margin-bottom:0" data-t="signedInAs"></p>
+<p id="accMail"></p>
+<p class="note" id="accStatus" role="status"></p>
+<button class="second" type="button" id="accLogout" data-t="logout">Abmelden</button>
+</div>
+<p id="accMsg" role="alert"></p>
 </div>
 </div>
 
-<section>
+<div class="cols">
+<div>
+<section data-tab="income">
 <h2 data-t="income">Dein Einkommen</h2>
 <div class="seg" role="group" aria-label="Eingabeart">
 <span class="thumb" id="thumb"></span>
@@ -129,24 +166,33 @@ select{width:100%;margin-top:5px;padding:12px 8px;font:inherit;font-size:.95rem;
 <p class="note" id="netinfo"></p>
 </section>
 
-<section>
+<section data-tab="fixed">
 <h2 data-t="fixedH">Fixkosten</h2>
 <div id="fixed"></div>
 <button class="add" id="addFixed" data-t="addFixed">+ Fixkosten hinzufügen</button>
 
 </section>
 
-<section>
+</div>
+<div>
+<section data-tab="items">
 <h2 data-t="itemsH">Gegenstände</h2>
 <div id="items"></div>
 <button class="add" id="add" data-t="addItem">+ Gegenstand hinzufügen</button>
 </section>
 
-<section>
+<section data-tab="items">
 <h2 data-t="result">Ergebnis</h2>
 <div id="out"></div>
 </section>
+</div>
+</div>
 </main>
+<nav class="tabs" aria-label="Bereiche">
+<button data-go="income"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="3"/><path d="M3 10h18M15 15h2"/></svg><span data-t="tabIncome">Einkommen</span></button>
+<button data-go="fixed"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 10h16M8 3v4M16 3v4"/></svg><span data-t="tabFixed">Fixkosten</span></button>
+<button data-go="items"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg><span data-t="tabItems"></span></button>
+</nav>
 
 <script>
 const $=id=>document.getElementById(id);
@@ -175,7 +221,13 @@ try{const r=localStorage.getItem(KEY);if(r)S=Object.assign(S,JSON.parse(r))}catc
 if(!Array.isArray(S.items)||!S.items.length)S.items=[{name:'',price:''}];
 if(!Array.isArray(S.fixed)||!S.fixed.length)S.fixed=[{name:'',price:'',period:'month'}];
 S.fixed.forEach(f=>{if(!f.period)f.period='month'});
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const newId=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
+const store=()=>{
+  S.items.concat(S.fixed).forEach(r=>{if(!r.id)r.id=newId()});
+  try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}
+};
+const save=()=>{store();localChanged()};
+store();
 const num=v=>{const n=parseFloat(String(v).replace(',','.'));return isFinite(n)&&n>0?n:0};
 let CUR=localStorage.getItem('wmt-currency')||'CHF';
 const loc=()=>LANG==='en'?'en-US':'de-DE';
@@ -284,7 +336,7 @@ $('fixed').addEventListener('change',e=>{
 });
 $('fixed').addEventListener('click',e=>{
   const d=e.target.dataset.del;if(d===undefined)return;
-  S.fixed.splice(+d,1);if(!S.fixed.length)S.fixed.push({name:'',price:''});
+  S.fixed.splice(+d,1);if(!S.fixed.length)S.fixed.push({name:'',price:'',period:'month'});
   renderFixed();renderOut();save();
 });
 $('addFixed').onclick=()=>{S.fixed.push({name:'',price:'',period:'month'});renderFixed();save();
@@ -297,40 +349,39 @@ const backgrounds={light:'#e3e5e9',dark:'#0e1014'};
 const bgTexts={light:'#111',dark:'#f5f5f7'};
 const color=localStorage.getItem('wmt-color')||'blue';
 const bg=localStorage.getItem('wmt-bg')||'light';
-document.documentElement.style.setProperty('--acc',colors[color].acc);
-document.documentElement.style.setProperty('--acc2',colors[color].acc2);
-document.documentElement.style.setProperty('--base',backgrounds[bg]);
-document.documentElement.style.setProperty('--ink',bgTexts[bg]);
+function applyLook(c,b){
+  const r=document.documentElement;
+  r.dataset.theme=b;
+  r.style.setProperty('--acc',colors[c].acc);
+  r.style.setProperty('--acc2',colors[c].acc2);
+  r.style.setProperty('--base',backgrounds[b]);
+  r.style.setProperty('--ink',bgTexts[b]);
+  document.querySelector('meta[name="theme-color"]').content=backgrounds[b];
+}
+applyLook(color,bg);
 $('colorSelect').value=color;
 $('bgSelect').value=bg;
 $('currencySelect').value=CUR;
 function applyCurrency(){ $('savedLbl').textContent=t('saved')+' ('+CUR+')'; }
 $('currencySelect').onchange=e=>{
   CUR=e.target.value;localStorage.setItem('wmt-currency',CUR);
-  applyCurrency();renderMode();renderItems();renderFixed();renderOut();
+  applyCurrency();renderMode();renderItems();renderFixed();renderOut();localChanged();
 };
 $('langSelect').value=LANG;
 applyLang();
-$('langSelect').onchange=e=>{LANG=e.target.value;localStorage.setItem('wmt-lang',LANG);applyLang();};
+$('langSelect').onchange=e=>{LANG=e.target.value;localStorage.setItem('wmt-lang',LANG);applyLang();localChanged();};
 $('settingsBtn').onclick=()=>$('settingsModal').style.display='block';
 $('closeSettings').onclick=()=>$('settingsModal').style.display='none';
 $('settingsModal').onclick=e=>{if(e.target.id==='settingsModal')$('settingsModal').style.display='none'};
 $('colorSelect').onchange=e=>{
-  const c=colors[e.target.value];
-  document.documentElement.style.setProperty('--acc',c.acc);
-  document.documentElement.style.setProperty('--acc2',c.acc2);
-  localStorage.setItem('wmt-color',e.target.value);
+  applyLook(e.target.value,$('bgSelect').value);
+  localStorage.setItem('wmt-color',e.target.value);localChanged();
 };
 $('bgSelect').onchange=e=>{
-  const b=backgrounds[e.target.value];
-  const t=bgTexts[e.target.value];
-  document.documentElement.style.setProperty('--base',b);
-  document.documentElement.style.setProperty('--ink',t);
-  localStorage.setItem('wmt-bg',e.target.value);
+  applyLook($('colorSelect').value,e.target.value);
+  localStorage.setItem('wmt-bg',e.target.value);localChanged();
 };
 </script>
-</body>
-</html>
-</script>
+<script src="sync.js"></script>
 </body>
 </html>
