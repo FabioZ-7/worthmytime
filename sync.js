@@ -43,7 +43,7 @@ Object.assign(T.en,{
 });
 
 /* ---------- Zustand lesen, zusammenführen, anwenden ---------- */
-const SCALARS=['mode','wage','hw','ded','saved','lang','currency','color','bg'];
+const SCALARS=['mode','wage','hw','ded','saved','lang','currency','color'];
 const str=v=>v===undefined||v===null?'':String(v);
 const isBlank=r=>!str(r.name).trim()&&!str(r.price).trim();
 const cleanItem=r=>({id:str(r.id),name:str(r.name),price:str(r.price)});
@@ -55,7 +55,7 @@ function cleanState(x){
   return o;
 }
 function getState(){
-  return cleanState(Object.assign({},S,{lang:LANG,currency:CUR,color:$('colorSelect').value,bg:$('bgSelect').value}));
+  return cleanState(Object.assign({},S,{lang:LANG,currency:CUR,color:$('colorSelect').value}));
 }
 const canon=s=>{
   const by=(a,b)=>a.id<b.id?-1:a.id>b.id?1:0;
@@ -106,11 +106,11 @@ function applyState(m){
   S.items=items;S.fixed=fixed;
   if(T[m.lang])LANG=m.lang;
   if([...$('currencySelect').options].some(o=>o.value===m.currency))CUR=m.currency;
-  const c=colors[m.color]?m.color:'blue',b=backgrounds[m.bg]?m.bg:'light';
-  $('currencySelect').value=CUR;$('colorSelect').value=c;$('bgSelect').value=b;
+  const c=colors[m.color]?m.color:'blue',b=$('bgSelect').value;
+  $('currencySelect').value=CUR;$('colorSelect').value=c;
   applyLook(c,b);
   localStorage.setItem('wmt-lang',LANG);localStorage.setItem('wmt-currency',CUR);
-  localStorage.setItem('wmt-color',c);localStorage.setItem('wmt-bg',b);
+  localStorage.setItem('wmt-color',c);
   store();applyLang();
   if(row){
     const i=S[list].findIndex(r=>r.id===row.id),el=i>=0&&document.querySelector('#'+list+' [data-i="'+i+'"][data-k="'+key+'"]');

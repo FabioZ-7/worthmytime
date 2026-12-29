@@ -1,6 +1,6 @@
 /* Macht die App offline nutzbar. Eigene Dateien: erst Netz, sonst Zwischenspeicher. */
-const CACHE='wmt-v1';
-const FILES=['./','layout.css','sync.js','manifest.webmanifest','icon-192.png','apple-touch-icon.png'];
+const CACHE='wmt-v2';
+const FILES=['./','layout.css','glass.css','sync.js','glass.js','manifest.webmanifest','icon-192.png','apple-touch-icon.png'];
 self.addEventListener('install',e=>{
   self.skipWaiting();
   e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES)));
